@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import TamperDemo from '../components/TamperDemo'
 import { Badge, Button, Card, Input, TxStatus, useTx } from '../components/ui'
 import { useWallet } from '../context/WalletContext'
-import { DEPLOYMENT, ROLE_NAMES, Role, displayName, explorerTxUrl, getContract } from '../lib/chain'
+import { ROLE_NAMES, Role, displayName, explorerTxUrl, getContract, loadUsers } from '../lib/chain'
 import { sha256File } from '../lib/hash'
 import { describeEvent, fmtTime, loadEvidence, loadTimeline } from '../lib/history'
 import { saveEvidenceFile } from '../lib/storage'
@@ -13,12 +13,9 @@ const DOT = { registered: 'bg-lime-300', sent: 'bg-sky-400', accepted: 'bg-lime-
 
 /** Every wallet that currently holds a custodial role (Officer / Analyst / Court). */
 async function loadRecipients() {
-  const c = getContract()
-  const logs = await c.queryFilter(c.filters.RoleAssigned(), DEPLOYMENT.deployBlock ?? 0)
-  const latest = new Map(logs.map((l) => [l.args.account, l.args]))
-  return [...latest.values()]
-    .filter((a) => [Role.Officer, Role.Analyst, Role.Court].includes(Number(a.role)))
-    .map((a) => ({ address: a.account, label: `${a.displayName} (${ROLE_NAMES[Number(a.role)]})` }))
+  return (await loadUsers())
+    .filter((u) => [Role.Officer, Role.Analyst, Role.Court].includes(u.role))
+    .map((u) => ({ address: u.address, label: `${u.name} (${ROLE_NAMES[u.role]})` }))
 }
 
 export default function EvidencePage() {

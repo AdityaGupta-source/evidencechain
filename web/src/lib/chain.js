@@ -20,7 +20,10 @@ export const DEMO_ACCOUNTS = [
 
 let readProvider
 export function getReadProvider() {
-  readProvider ??= new JsonRpcProvider(RPC_URL, deployment.chainId, { staticNetwork: true })
+  readProvider ??= new JsonRpcProvider(RPC_URL, deployment.chainId, {
+    staticNetwork: true,
+    cacheTimeout: -1, // never reuse a stale nonce when two transactions are sent in quick succession
+  })
   return readProvider
 }
 
@@ -66,7 +69,16 @@ export function explorerTxUrl(hash) {
   return base ? `${base}/tx/${hash}` : null
 }
 
+/** Latest role of every wallet that was ever assigned one, rebuilt from events. */
+export async function loadUsers() {
+  const c = getContract()
+  const logs = await c.queryFilter(c.filters.RoleAssigned(), deployment.deployBlock ?? 0)
+  const latest = new Map(logs.map((l) => [l.args.account, l.args]))
+  return [...latest.values()].map((a) => ({ address: a.account, name: a.displayName, role: Number(a.role) }))
+}
+
 const nameCache = new Map()
+export const clearNameCache = () => nameCache.clear()
 export async function displayName(address) {
   if (!address || /^0x0+$/.test(address)) return '—'
   if (!nameCache.has(address)) {

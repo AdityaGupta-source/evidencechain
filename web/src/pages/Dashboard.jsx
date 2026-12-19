@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import TamperAlerts from '../components/TamperAlerts'
 import { Badge, Button, Card, Input, TxStatus, useTx } from '../components/ui'
 import { useWallet } from '../context/WalletContext'
 import { Role, getContract } from '../lib/chain'
@@ -40,6 +41,8 @@ export default function Dashboard() {
         <Stat label="Evidence items anchored" value={stats.evidence} />
         <Stat label="Your role" value={account?.roleName ?? '—'} />
       </div>
+
+      <TamperAlerts />
 
       {canCreate && (
         <Card title="Open a new case">

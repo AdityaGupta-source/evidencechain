@@ -74,6 +74,14 @@ describe("EvidenceChain", function () {
     expect((await chain.getEvidence(2)).parentId).to.equal(1n);
   });
 
+  it("stops a removed user from accepting a pending handover", async function () {
+    const { chain, officer, analyst } = await deploy();
+    await chain.connect(officer).registerEvidence("CYB-2026-041", hashOf("cctv"), "cctv.mp4", "", 0);
+    await chain.connect(officer).initiateTransfer(1, analyst.address, "");
+    await chain.assignRole(analyst.address, Role.None, "Analyst Mehta");
+    await expect(chain.connect(analyst).acceptTransfer(1)).to.be.revertedWithCustomError(chain, "NotAuthorized");
+  });
+
   it("logs verification attempts on-chain", async function () {
     const { chain, officer, court } = await deploy();
     const h = hashOf("cctv");

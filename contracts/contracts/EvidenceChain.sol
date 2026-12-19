@@ -171,7 +171,7 @@ contract EvidenceChain {
     function acceptTransfer(uint256 id) external evidenceExists(id) {
         Evidence storage ev = evidences[id];
         if (ev.pendingHolder == address(0)) revert NoPendingTransfer();
-        if (ev.pendingHolder != msg.sender) revert NotAuthorized();
+        if (ev.pendingHolder != msg.sender || roles[msg.sender] == Role.None) revert NotAuthorized();
 
         address from = ev.currentHolder;
         ev.currentHolder = msg.sender;
