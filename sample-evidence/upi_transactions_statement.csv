@@ -1,0 +1,5 @@
+txn_time,from_vpa,to_vpa,amount_inr,reference,status,note
+2026-12-17T11:51:33+05:30,victim.demo@examplebank,quickcash.fee@examplebank,2999.00,DUMMY000000000001,SUCCESS,processing fee
+2026-12-17T11:58:02+05:30,quickcash.fee@examplebank,mule.acct01@otherbank,2950.00,DUMMY000000000002,SUCCESS,
+2026-12-17T12:04:47+05:30,mule.acct01@otherbank,mule.acct02@thirdbank,2900.00,DUMMY000000000003,SUCCESS,
+2026-12-17T12:31:15+05:30,mule.acct02@thirdbank,cashout.atm@thirdbank,2900.00,DUMMY000000000004,SUCCESS,atm withdrawal

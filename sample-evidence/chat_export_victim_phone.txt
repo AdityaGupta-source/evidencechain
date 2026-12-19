@@ -1,0 +1,15 @@
+SYNTHETIC EVIDENCE - HACKDAY 2.0 DEMO - ALL NAMES AND NUMBERS ARE FICTIONAL
+Case: CYB-2026-041  |  Source: Victim's phone (seized 18-12-2026, 14:05 IST)
+Export: Messaging app chat log
+
+[17-12-2026 10:02] +91-90000-00001 (QuickCash Loans): Congratulations! You are pre-approved for an instant loan of Rs 50,000. No documents needed.
+[17-12-2026 10:03] Victim: How do I apply?
+[17-12-2026 10:05] +91-90000-00001: Install our app from this link: hxxp://quickcash-loan[.]example/app.apk
+[17-12-2026 10:21] Victim: Installed. It is asking for contacts and gallery access.
+[17-12-2026 10:22] +91-90000-00001: Required for verification. Please allow all.
+[17-12-2026 11:40] +91-90000-00001: Loan approved. Pay processing fee Rs 2,999 to UPI ID quickcash.fee@examplebank to release funds.
+[17-12-2026 11:52] Victim: Paid. Reference no. 000000000000 (dummy)
+[17-12-2026 15:10] Victim: I have not received the loan amount.
+[17-12-2026 15:45] +91-90000-00001: Pay GST charge Rs 4,500 first, otherwise your photos will be sent to your contacts.
+[18-12-2026 09:00] Victim: I am going to the police.
+[18-12-2026 09:01] +91-90000-00001: <message deleted>

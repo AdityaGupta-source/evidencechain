@@ -1,0 +1,9 @@
+node_modules/
+dist/
+contracts/artifacts/
+contracts/cache/
+contracts/types/
+contracts/ignition/deployments/chain-31337/
+.env
+*.local
+.claude/
