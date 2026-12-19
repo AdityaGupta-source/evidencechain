@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import Charts from '../components/Charts'
 import EvidenceSearch from '../components/EvidenceSearch'
 import HowItWorks from '../components/HowItWorks'
 import TamperAlerts from '../components/TamperAlerts'
@@ -47,6 +48,8 @@ export default function Dashboard() {
       </div>
 
       <TamperAlerts />
+
+      <Charts cases={cases} />
 
       {canCreate && (
         <Card title="Open a new case">

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import HashCompare from '../components/HashCompare'
 import SimilarMatches from '../components/SimilarMatches'
+import Stamp from '../components/Stamp'
 import { findSimilar } from '../lib/similarity'
 import { Card } from '../components/ui'
 import { displayName, getContract } from '../lib/chain'
@@ -57,6 +58,7 @@ export default function VerifyPage() {
         <input type="file" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) check(f) }} />
       </label>
 
+      {result && <Stamp kind={result.kind} />}
       {result && <SimilarMatches matches={result.similar} />}
       {result && <Result r={result} />}
     </div>

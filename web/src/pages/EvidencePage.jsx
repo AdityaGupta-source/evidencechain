@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import CustodyJourney from '../components/CustodyJourney'
 import Preview from '../components/Preview'
 import TamperDemo from '../components/TamperDemo'
 import { Badge, Button, Card, Input, TxStatus, useTx } from '../components/ui'
@@ -56,6 +57,8 @@ export default function EvidencePage() {
         <h1 className="mt-2 text-2xl font-bold">Evidence #{ev.id}: {ev.fileName}</h1>
         {ev.description && <p className="text-slate-400">{ev.description}</p>}
       </div>
+
+      <CustodyJourney evidence={ev} timeline={timeline} />
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
