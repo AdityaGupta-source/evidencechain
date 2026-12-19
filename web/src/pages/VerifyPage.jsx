@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import HashCompare from '../components/HashCompare'
+import SimilarMatches from '../components/SimilarMatches'
+import { findSimilar } from '../lib/similarity'
 import { Card } from '../components/ui'
 import { displayName, getContract } from '../lib/chain'
 import { sha256File } from '../lib/hash'
@@ -27,7 +29,7 @@ export default function VerifyPage() {
         const ev = await loadEvidence(foundId)
         setResult({ kind: 'intact', hash, ev, holder: await displayName(ev.currentHolder), fileName: file.name })
       } else {
-        setResult({ kind: 'unknown', hash, fileName: file.name })
+        setResult({ kind: 'unknown', hash, fileName: file.name, similar: await findSimilar(file, hash) })
       }
     } finally {
       setBusy(false)
@@ -55,6 +57,7 @@ export default function VerifyPage() {
         <input type="file" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) check(f) }} />
       </label>
 
+      {result && <SimilarMatches matches={result.similar} />}
       {result && <Result r={result} />}
     </div>
   )

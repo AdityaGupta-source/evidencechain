@@ -15,6 +15,9 @@ Upload evidence, lock its SHA-256 fingerprint on the blockchain, and prove insta
 - **Verification:** anyone can check a file on `/verify` without a wallet. Role holders can log checks on-chain, and failed checks show up in red on the timeline.
 - **Tamper alerts:** the dashboard lists every failed check across all cases.
 - **Admin panel:** add, edit or remove Officers, Analysts and Court users. Removed users cannot accept pending handovers.
+- **Similar image detection:** warns when a file looks like a resized or re-saved copy of registered evidence (a visual hint, not proof). Try `sample-evidence/fraud_screenshot.png`, then verify `fraud_screenshot_resaved.jpg`.
+- **Activity log:** a searchable feed of every on-chain action.
+- **Evidence search and preview:** find evidence by name, case or fingerprint, and view it in the app.
 - **Tamper demo:** flips 1 byte of the original file live and shows the fingerprint mismatch.
 - **Court report:** a PDF with the custody timeline, transaction hashes, and a QR code that opens the verify page.
 

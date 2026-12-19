@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import Preview from '../components/Preview'
 import TamperDemo from '../components/TamperDemo'
 import { Badge, Button, Card, Input, TxStatus, useTx } from '../components/ui'
 import { useWallet } from '../context/WalletContext'
@@ -67,6 +68,8 @@ export default function EvidencePage() {
               {ev.parentId > 0 && <Field label="Derived from" value={<Link className="text-lime-300 underline" to={`/evidence/${ev.parentId}`}>Evidence #{ev.parentId}</Link>} />}
             </dl>
           </Card>
+
+          <Preview hash={ev.hash} />
 
           <TamperDemo evidence={ev} contract={contract} canLog={account?.role > Role.None} onLogged={load} />
 

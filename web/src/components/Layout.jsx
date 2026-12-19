@@ -19,6 +19,7 @@ export default function Layout() {
           <nav className="flex gap-5">
             <NavLink to="/" end className={link}>Cases</NavLink>
             <NavLink to="/verify" className={link}>Verify a file</NavLink>
+            <NavLink to="/activity" className={link}>Activity log</NavLink>
             {account?.roleName === 'Admin' && <NavLink to="/admin" className={link}>Admin panel</NavLink>}
           </nav>
           <div className="ml-auto flex items-center gap-3">

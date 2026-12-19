@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import EvidenceSearch from '../components/EvidenceSearch'
+import HowItWorks from '../components/HowItWorks'
 import TamperAlerts from '../components/TamperAlerts'
 import { Badge, Button, Card, Input, TxStatus, useTx } from '../components/ui'
 import { useWallet } from '../context/WalletContext'
@@ -36,6 +38,8 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6">
+      <HowItWorks />
+
       <div className="grid gap-4 sm:grid-cols-3">
         <Stat label="Cases" value={cases.length} />
         <Stat label="Evidence items anchored" value={stats.evidence} />
@@ -60,6 +64,8 @@ export default function Dashboard() {
           <TxStatus state={tx} />
         </Card>
       )}
+
+      <EvidenceSearch />
 
       <Card title="Cases">
         {cases.length === 0 ? (

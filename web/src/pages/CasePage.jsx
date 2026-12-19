@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import SimilarMatches from '../components/SimilarMatches'
 import { Badge, Button, Card, Input, TxStatus, useTx } from '../components/ui'
+import { findSimilar } from '../lib/similarity'
 import { useWallet } from '../context/WalletContext'
 import { Role, displayName, getContract } from '../lib/chain'
 import { sha256File, shortHash } from '../lib/hash'
@@ -16,6 +18,7 @@ export default function CasePage() {
   const [hash, setHash] = useState(null)
   const [description, setDescription] = useState('')
   const [inputKey, setInputKey] = useState(0)
+  const [similar, setSimilar] = useState([])
 
   const load = async () => {
     const c = getContract()
@@ -29,7 +32,7 @@ export default function CasePage() {
   }
 
   const [tx, run] = useTx(async () => {
-    setFile(null); setHash(null); setDescription(''); setInputKey((k) => k + 1)
+    setFile(null); setHash(null); setDescription(''); setInputKey((k) => k + 1); setSimilar([])
     await load()
   })
 
@@ -37,7 +40,10 @@ export default function CasePage() {
 
   const pick = async (f) => {
     setFile(f)
-    setHash(f ? await sha256File(f) : null)
+    setSimilar([])
+    const h = f ? await sha256File(f) : null
+    setHash(h)
+    if (f) findSimilar(f, h).then(setSimilar).catch(console.error)
   }
 
   const register = () =>
@@ -67,6 +73,7 @@ export default function CasePage() {
                 <span className="text-lime-300">{hash}</span>
               </div>
             )}
+            <SimilarMatches matches={similar} />
             <Input placeholder="Description (e.g. Screenshot of fraudulent chat, seized from victim's phone)" value={description} onChange={(e) => setDescription(e.target.value)} />
             <Button disabled={!file || tx.busy} onClick={register}>Anchor fingerprint on blockchain</Button>
             <TxStatus state={tx} />
